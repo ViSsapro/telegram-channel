@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VALA RAJADAHANA | Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080d18;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+    .sidebar {
+      width: 240px;
+      min-height: 100vh;
+      position: fixed;
+      padding: 30px 20px;
+      background: #101a2c;
+    }
+    .brand { color: #e8bd64; font-size: 22px; font-weight: bold; line-height: 1.5; }
+    .nav { display: block; color: #b9c5d8; text-decoration: none; padding: 13px; margin-top: 12px; border-radius: 8px; }
+    .nav:hover { background: #24344e; color: #f2c66d; }
+    main { margin-left: 240px; padding: 35px; max-width: 1450px; }
+    h1 { margin-top: 0; }
+    .muted { color: #91a0b7; }
+    .panel, .stat {
+      background: #121d30;
+      border: 1px solid #26344a;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .stat h2 { color: #e8bd64; }
+    label { display: block; margin: 17px 0 8px; color: #c5d0df; font-size: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      color: white;
+      background: #0b1423;
+      border: 1px solid #34445e;
+      border-radius: 8px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: #d8aa4e;
+      color: #101827;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .primary { width: 100%; margin-top: 20px; }
+    .secondary { background: #293d5b; color: white; }
+    .danger { background: #743c45; color: white; }
+    .upload {
+      padding: 20px;
+      background: #0b1423;
+      border: 2px dashed #465570;
+      border-radius: 10px;
+    }
+    #preview { display: none; max-width: 300px; width: 100%; margin-top: 15px; border-radius: 10px; }
+    #message { color: #65dda1; font-size: 14px; }
+    #videoList { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 15px; }
+    .video-card { background: #0b1423; border: 1px solid #26344a; border-radius: 12px; overflow: hidden; }
+    .video-card img { width: 100%; height: 145px; object-fit: cover; }
+    .video-info { padding: 14px; }
+    .video-info h3 { color: #f2c66d; margin-top: 0; }
+    .video-info p { color: #aab8cc; font-size: 13px; line-height: 1.5; }
+    .status { font-size: 12px; color: #65dda1; }
+    #dashboard { display: none; }
+    #loginPanel { max-width: 440px; margin: 80px auto; }
+    @media(max-width:750px) {
+      .sidebar { position: static; width: 100%; min-height: auto; }
+      main { margin: 0; padding: 18px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">👑 VALA<br>RAJADAHANA</div>
+    <p class="muted">ADMIN CONTROL PANEL</p>
+    <a class="nav" href="#dashboard">📊 Dashboard</a>
+    <a class="nav" href="#addVideo">🎬 Add Video</a>
+    <a class="nav" href="#videos">📁 Videos</a>
+  </aside>
+
+  <main>
+    <section id="loginPanel" class="panel">
+      <h1>👑 Admin Login</h1>
+      <p class="muted">Sign in to manage your videos.</p>
+      <form id="loginForm">
+        <label for="password">Admin Password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+        <button class="primary" type="submit">LOGIN</button>
+      </form>
+      <p id="loginMessage"></p>
+    </section>
+
+    <div id="dashboard">
+      <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="muted">Welcome to your royal control center.</p>
+        </div>
+        <button id="logoutButton" class="secondary">LOG OUT</button>
+      </header>
+
+      <section class="stats">
+        <div class="stat">
+          <p class="muted">Total Videos</p>
+          <h2 id="videoCount">0</h2>
+        </div>
+        <div class="stat">
+          <p class="muted">Project</p>
+          <h2>ONLINE</h2>
+        </div>
+      </section>
+
+      <section class="panel" id="addVideo">
+        <h2>➕ Add New Video</h2>
+        <form id="videoForm">
+          <label for="title">Video Title *</label>
+          <input id="title" maxlength="150" required placeholder="Enter video title">
+
+          <label for="description">Description *</label>
+          <textarea id="description" maxlength="2000" required placeholder="Write video description"></textarea>
+
+          <label for="fileId">Telegram Video File ID *</label>
+          <input id="fileId" required placeholder="Paste the File ID from your bot">
+
+          <label for="thumbnail">Thumbnail Photo</label>
+          <div class="upload">
+            <input type="file" id="thumbnail" accept="image/jpeg,image/png,image/webp">
+            <p class="muted">JPG, PNG or WEBP. Maximum 5 MB.</p>
+            <img id="preview" alt="Thumbnail preview">
+          </div>
+
+          <button type="submit" class="primary" id="addButton">SAVE VIDEO</button>
+        </form>
+        <p id="message"></p>
+      </section>
+
+      <section class="panel" id="videos">
+        <h2>📁 Video Library</h2>
+        <div id="videoList">Loading...</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

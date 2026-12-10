@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Video | VALA RAJADAHANA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px;
+      min-height: 100vh;
+      background: #080d18;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: #121d30;
+      border: 1px solid #293a55;
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .brand { color: #e8bd64; font-weight: bold; letter-spacing: 2px; }
+    .thumbnail {
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    h1 { font-size: 25px; }
+    .description { color: #b4c0d2; line-height: 1.7; }
+    .notice {
+      background: #1d2a40;
+      border: 1px solid #34445e;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+    .muted { color: #9eacc2; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="brand">👑 VALA RAJADAHANA</div>
+
+    <img id="thumbnail" class="thumbnail" alt="Video thumbnail" hidden>
+
+    <h1 id="title">Loading video...</h1>
+    <p id="description" class="description"></p>
+
+    <section class="notice">
+      <strong>Video access</strong>
+      <p class="muted">
+        This video page is ready. Secure ad verification and video unlocking
+        have not been connected yet.
+      </p>
+    </section>
+
+    <p id="error" class="muted"></p>
+  </main>
+
+  <script src="watch.js"></script>
+</body>
+</html>
